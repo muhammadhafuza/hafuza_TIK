@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warung Kopi hafuza</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Tilt+Neon&display=swap" rel="stylesheet">  
+
+<style>
+:root{
+    --primary:#00eaff;
+    --secondary:#ff00e6;
+    --dark:#0a0f1a;
+    --card:#111827cc;
+    --glow:#00eaff;
+}
+
+body{
+    margin:0;
+    font-family:'Orbitron', sans-serif;
+    background: radial-gradient(circle at center, #00111f, #000000 90%);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Background effect */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(90deg, #0ff2 1px, transparent 1px),
+               linear-gradient(#0ff2 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:bgmove 10s linear infinite;
+    z-index:-1;
+    opacity:0.25;
+}
+@keyframes bgmove{
+    from{ background-position:0 0; }
+    to{ background-position:80px 80px; }
+}
+
+/* Header */
+header{
+    text-align:center;
+    padding:30px 10px;
+    border-bottom:2px solid #0ff4;
+    text-shadow:0 0 10px var(--primary);
+}
+header h1{ font-size:40px; color:var(--primary); }
+
+/* Page system */
+.page{ display:none; padding:40px 20px; }
+.page.active{ display:block; animation:fadein .5s ease; }
+@keyframes fadein{
+    from{ opacity:0; transform:scale(0.97); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+/* Main buttons */
+.game-btn{
+    display:block; width:80%; max-width:320px;
+    margin:14px auto; padding:18px;
+    font-size:22px; font-weight:700;
+    background:#0a0f1a; border:2px solid var(--primary);
+    color:var(--primary); border-radius:12px;
+    cursor:pointer; transition:0.2s;
+    box-shadow:0 0 10px var(--primary);
+}
+.game-btn:hover{
+    background:var(--primary); color:black;
+}
+
+/* Back button */
+.back-btn{
+    background:var(--secondary); border:none;
+    padding:10px 18px; font-size:16px;
+    margin-bottom:20px; cursor:pointer;
+    color:white; border-radius:10px;
+}
+
+/* GRID 3 KOLOM */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:15px;
+}
+
+/* Card lebih besar mengikuti foto */
+.card{
+    background:var(--card);
+    border:1px solid var(--primary);
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 0 12px var(--primary);
+}
+
+/* FOTO LEBIH BESAR DAN PROPOSIONAL */
+.card img{
+    width:100%;
+    height:200px;     
+    object-fit:cover; 
+    border-radius:10px;
+}
+
+/* OWNER — LEBIH BESAR & TENGAH */
+#owner-page .grid{
+    display:flex;
+    justify-content:center;
+}
+
+#owner-page .card{
+    max-width:350px;
+    margin:auto;
+}
+
+#owner-page .card img{
+    height:260px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* Title */
+.section-title{
+    font-size:32px;
+    text-align:center;
+    margin:10px 0 25px;
+    color:var(--secondary);
+    text-shadow:0 0 12px var(--secondary);
+}
+
+/* Pemesanan list */
+.checkbox-item{
+    margin:10px 0;
+    font-size:18px;
+}
+
+.order-btn{
+    margin-top:20px;
+    padding:12px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:var(--primary);
+    color:black;
+    cursor:pointer;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+    border-top:2px solid #0ff4;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>☕ WARUNG KOPI HAFUZA</h1>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+<div id="home-page" class="page active">
+    <div class="section-title">⚡ Main Menu</div>
+
+    <button class="game-btn" onclick="openPage('menu-page')">Menu</button>
+    <button class="game-btn" onclick="openPage('fasilitas-page')">Fasilitas</button>
+    <button class="game-btn" onclick="openPage('lokasi-page')">Lokasi</button>
+    <button class="game-btn" onclick="openPage('owner-page')">Owner</button>
+    <button class="game-btn" onclick="openPage('pemesanan-page')">Pemesanan</button>
+</div>
+
+<!-- MENU PAGE -->
+<div id="menu-page" class="page">
+    <button class="back-btn" onclick="goBack()">⬅ Kembali</button>
+    <div class="section-title">☕ MENU & HARGA</div>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="kopi_hitam.jpeg">
+            <h3>Kopi Hitam</h3>
+            <p>Rp 10.000</p>
+        </div>
+
+        <div class="card">
+            <img src="capucino.jpeg">
+            <h3>Cappuccino</h3>
+            <p>Rp 18.000</p>
+        </div>
+
+        <div class="card">
+            <img src="mie_telur.jpeg">
+            <h3>Indomie Telur</h3>
+            <p>Rp 12.000</p>
+        </div>
+
+        <div class="card">
+            <img src="cafe_late.jpeg">
+            <h3>Cafe Latte</h3>
+            <p>Rp 20.000</p>
+        </div>
+
+        <div class="card">
+            <img src="mie_spesial.jpeg">
+            <h3>Mi Goreng Spesial</h3>
+            <p>Rp 15.000</p>
+        </div>
+
+        <div class="card">
+            <img src="ayam_geprek.jpeg">
+            <h3>Ayam Geprek</h3>
+            <p>Rp 18.000</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- FASILITAS PAGE -->
+<div id="fasilitas-page" class="page">
+    <button class="back-btn" onclick="goBack()">⬅ Kembali</button>
+    <div class="section-title">🏠 Fasilitas Game Style</div>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="wifi.jpeg">
+            <h3>Free WiFi</h3>
+        </div>
+
+        <div class="card">
+            <img src="ps_corner.jpeg">
+            <h3>Playstation Game Corner</h3>
+        </div>
+
+        <div class="card">
+            <img src="tempat_santai.jpeg">
+            <h3>Ruang Santai</h3>
+        </div>
+
+        <div class="card">
+            <img src="karoeke.jpeg">
+            <h3>Musik Chill</h3>
+        </div>
+
+        <div class="card">
+            <img src="colokan.jpeg">
+            <h3>Colokan Listrik</h3>
+        </div>
+
+        <div class="card">
+            <img src="tempat_ac.jpeg">
+            <h3>Ruangan AC</h3>
+        </div>
+
+    </div>
+</div>
+
+<!-- LOKASI PAGE -->
+<div id="lokasi-page" class="page">
+    <button class="back-btn" onclick="goBack()">⬅ Kembali</button>
+    <div class="section-title">📍 Lokasi</div>
+
+    <div class="card">
+        <p>Warung Kopi Bambang berada di:</p>
+        <p><b>Jl. Damai No.45, Bekasi</b></p>
+        <iframe src="https://www.google.com/maps?q=bekasi&output=embed"
+        style="width:100%; height:300px; border:0; border-radius:10px;"></iframe>
+    </div>
+</div>
+
+<!-- OWNER PAGE -->
+<div id="owner-page" class="page">
+    <button class="back-btn" onclick="goBack()">⬅ Kembali</button>
+    <div class="section-title">👤 Owner</div>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="hafuza.jpeg">
+            <h3>muhammad hafuza al khalis</h3>
+            <p> 12 Saintek A</p>
+	    <p> Tangerang 27 oktober 2007 </p> 
+        </div>
+
+    </div>
+</div>
+
+<!-- PEMESANAN PAGE -->
+<div id="pemesanan-page" class="page">
+    <button class="back-btn" onclick="goBack()">⬅ Kembali</button>
+    <div class="section-title">🛒 Pemesanan Menu</div>
+
+    <div class="card">
+        <label class="checkbox-item">
+            <input type="checkbox" name="pesanan" value="Kopi Hitam"> Kopi Hitam - Rp 10.000
+        </label>
+
+        <label class="checkbox-item">
+            <input type="checkbox" name="pesanan" value="Cappuccino"> Cappuccino - Rp 18.000
+        </label>
+
+        <label class="checkbox-item">
+            <input type="checkbox" name="pesanan" value="Indomie Telur"> Indomie Telur - Rp 12.000
+        </label>
+
+        <label class="checkbox-item">
+            <input type="checkbox" name="pesanan" value="Cafe Latte"> Cafe Latte - Rp 20.000
+        </label>
+
+        <label class="checkbox-item">
+            <input type="checkbox" name="pesanan" value="Mi Goreng Spesial"> Mi Goreng Spesial - Rp 15.000
+        </label>
+
+        <label class="checkbox-item">
+            <input type="checkbox" name="pesanan" value="Ayam Geprek"> Ayam Geprek - Rp 18.000
+        </label>
+
+        <button class="order-btn" onclick="buatPesanan()">Buat Pesanan</button>
+
+        <p id="hasilPesanan" style="margin-top:20px; font-size:20px; color:var(--secondary);"></p>
+    </div>
+</div>
+
+</main>
+
+<footer>
+    Dibuat oleh ChatGPT × Kreativitas
+</footer>
+
+<script>
+function openPage(pageId){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+}
+
+function goBack(){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('home-page').classList.add('active');
+}
+
+function buatPesanan(){
+    let pilihan = [...document.querySelectorAll('input[name="pesanan"]:checked')]
+        .map(i => i.value);
+
+    if(pilihan.length === 0){
+        hasilPesanan.innerHTML = "Silakan pilih menu terlebih dahulu.";
+        return;
+    }
+
+    hasilPesanan.innerHTML =
+        "Pesanan Anda:<br><br>➡ " + pilihan.join("<br>➡ ");
+}
+</script>
+
+</body>
+</html>
